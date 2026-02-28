@@ -8,7 +8,12 @@
     "start": "node dist/server/index.js",
     "dev": "npx ts-node src/server/index.ts"
   },
-  "keywords": ["poker", "cooperative", "card-game", "multiplayer"],
+  "keywords": [
+    "poker",
+    "cooperative",
+    "card-game",
+    "multiplayer"
+  ],
   "license": "MIT",
   "dependencies": {
     "express": "^4.18.2",
