@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Gang - Кооперативный покер</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Home Screen -->
+  <div id="screen-home" class="screen active">
+    <div class="container">
+      <div class="logo">
+        <h1>🃏 The Gang</h1>
+        <p class="subtitle">Кооперативный покер</p>
+      </div>
+      <div class="menu">
+        <button id="btn-create-room" class="btn btn-primary">Создать комнату</button>
+        <button id="btn-join-room" class="btn btn-secondary">Присоединиться</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join Room Screen -->
+  <div id="screen-join" class="screen">
+    <div class="container">
+      <h2>Присоединиться к игре</h2>
+      <div class="form-group">
+        <label for="input-room-code">Код комнаты:</label>
+        <input
+          type="text"
+          id="input-room-code"
+          class="input-large"
+          placeholder="XXXX"
+          maxlength="4"
+          autocomplete="off"
+        >
+      </div>
+      <div class="form-group">
+        <label for="input-player-name-join">Ваше имя:</label>
+        <input
+          type="text"
+          id="input-player-name-join"
+          class="input-large"
+          placeholder="Игрок"
+          maxlength="20"
+        >
+      </div>
+      <div class="menu">
+        <button id="btn-join-submit" class="btn btn-primary">Войти</button>
+        <button id="btn-join-back" class="btn btn-secondary">Назад</button>
+      </div>
+      <div id="join-error" class="error-message"></div>
+    </div>
+  </div>
+
+  <!-- Lobby Screen -->
+  <div id="screen-lobby" class="screen">
+    <div class="container">
+      <h2>Комната</h2>
+      <div class="room-info">
+        <div class="room-code">
+          <span class="label">Код комнаты:</span>
+          <span id="lobby-room-code" class="code">----</span>
+        </div>
+      </div>
+      <div class="players-list">
+        <h3>Игроки:</h3>
+        <ul id="lobby-players"></ul>
+      </div>
+      <div class="menu">
+        <button id="btn-start-game" class="btn btn-primary" disabled>Начать игру</button>
+        <button id="btn-leave-lobby" class="btn btn-secondary">Покинуть комнату</button>
+      </div>
+      <div class="lobby-info">
+        Ожидание игроков... (минимум 2 игрока)
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="screen-game" class="screen">
+    <div class="game-container">
+      <!-- Header -->
+      <div class="game-header">
+        <div class="heist-info">
+          <span class="heist-number">Ограбление <span id="heist-number">1</span>/5</span>
+        </div>
+        <div class="round-info">
+          <span id="round-name">Раунд 1 (Префлоп)</span>
+        </div>
+        <div class="vault-alarm">
+          <div class="vault">
+            <span class="icon">💎</span>
+            <span id="vault-count">0</span>
+          </div>
+          <div class="alarm">
+            <span class="icon">🚨</span>
+            <span id="alarm-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poker Table -->
+      <div class="poker-table">
+        <!-- Community Cards -->
+        <div class="community-cards">
+          <div id="community-cards-container" class="cards-container">
+            <!-- Cards will be added dynamically -->
+          </div>
+        </div>
+
+        <!-- Players -->
+        <div class="players-container" id="players-container">
+          <!-- Player elements will be added dynamically -->
+        </div>
+      </div>
+
+      <!-- Player Hand -->
+      <div class="player-hand">
+        <h3>Ваши карты</h3>
+        <div id="hole-cards-container" class="cards-container">
+          <!-- Player's hole cards -->
+        </div>
+      </div>
+
+      <!-- Chip Selection -->
+      <div class="chip-selection" id="chip-selection">
+        <h3>Выберите фишку</h3>
+        <div class="chip-options" id="chip-options">
+          <!-- Chip buttons will be added dynamically -->
+        </div>
+        <button id="btn-confirm-chips" class="btn btn-primary" disabled>Подтвердить выбор</button>
+      </div>
+
+      <!-- Waiting Message -->
+      <div class="waiting-message" id="waiting-message">
+        Ожидание других игроков...
+      </div>
+    </div>
+  </div>
+
+  <!-- Showdown Screen -->
+  <div id="screen-showdown" class="screen">
+    <div class="container">
+      <h2>Вскрытие карт</h2>
+      <div class="showdown-container">
+        <!-- Community Cards -->
+        <div class="showdown-community">
+          <h3>Общие карты</h3>
+          <div id="showdown-community-cards" class="cards-container">
+            <!-- Community cards -->
+          </div>
+        </div>
+
+        <!-- Players' Hands -->
+        <div class="showdown-players" id="showdown-players">
+          <!-- Player hands will be added dynamically -->
+        </div>
+      </div>
+      <button id="btn-continue-heist" class="btn btn-primary">Продолжить</button>
+    </div>
+  </div>
+
+  <!-- Heist Result Screen -->
+  <div id="screen-result" class="screen">
+    <div class="container">
+      <h2 id="result-title">Результат ограбления</h2>
+      <div class="result-container">
+        <div class="result-icon" id="result-icon">
+          <!-- Success or Fail icon -->
+        </div>
+        <div class="result-message" id="result-message">
+          <!-- Success or fail message -->
+        </div>
+        <div class="result-stats">
+          <div class="stat">
+            <span class="label">Сокровищница:</span>
+            <span id="result-vault" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Тревога:</span>
+            <span id="result-alarm" class="value">0</span>
+          </div>
+        </div>
+      </div>
+      <button id="btn-next-heist" class="btn btn-primary">Следующее ограбление</button>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="screen-gameover" class="screen">
+    <div class="container">
+      <h2>Игра окончена</h2>
+      <div class="gameover-container">
+        <div class="gameover-icon" id="gameover-icon">
+          <!-- Victory or Defeat icon -->
+        </div>
+        <div class="gameover-message" id="gameover-message">
+          <!-- Victory or defeat message -->
+        </div>
+        <div class="gameover-stats">
+          <div class="stat">
+            <span class="label">Успешных ограблений:</span>
+            <span id="gameover-successes" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Провалов:</span>
+            <span id="gameover-failures" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Финальная сокровищница:</span>
+            <span id="gameover-vault" class="value">0</span>
+          </div>
+        </div>
+      </div>
+      <button id="btn-new-game" class="btn btn-primary">Новая игра</button>
+    </div>
+  </div>
+
+  <!-- Socket.IO Client -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="/js/game-ui.js"></script>
+  <script src="/js/lobby-ui.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
