@@ -1,0 +1,17 @@
+{
+  "name": "the-gang",
+  "version": "1.0.0",
+  "description": "The Gang - cooperative poker card game (CLI)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "npx ts-node src/index.ts"
+  },
+  "keywords": ["poker", "cooperative", "card-game", "cli"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.10.0"
+  }
+}
